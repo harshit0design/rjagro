@@ -20,6 +20,7 @@ const SECTION_TITLES: Record<string, string> = {
     Loan: 'Loan',
     OtherExpenses: 'Other Expenses',
     Backups: 'Backup History',
+    Learning: 'Learning',
 };
 
 // Placeholder shown while a module chunk is being fetched.
@@ -45,6 +46,7 @@ const AppTradersModule = dynamic(() => import('@/app/components/v2/app_traders_m
 const LoanModule = dynamic(() => import('@/app/components/v2/loan_module'), { loading: ModuleLoading, ssr: false });
 const OtherExpensesModule = dynamic(() => import('@/app/components/v2/other_expenses_module'), { loading: ModuleLoading, ssr: false });
 const BackupsModule = dynamic(() => import('@/app/components/v2/backups_module'), { loading: ModuleLoading, ssr: false });
+const LearningModule = dynamic(() => import('@/app/components/v2/learning_module'), { loading: ModuleLoading, ssr: false });
 
 const SECTION_COMPONENTS: Record<string, React.ComponentType> = {
     Overview: OverviewModule,
@@ -60,6 +62,7 @@ const SECTION_COMPONENTS: Record<string, React.ComponentType> = {
     Loan: LoanModule,
     OtherExpenses: OtherExpensesModule,
     Backups: BackupsModule,
+    Learning: LearningModule,
 };
 
 // Same dynamic imports as above — calling them warms the chunk cache
@@ -78,6 +81,7 @@ const moduleImporters = [
     () => import('@/app/components/v2/loan_module'),
     () => import('@/app/components/v2/other_expenses_module'),
     () => import('@/app/components/v2/backups_module'),
+    () => import('@/app/components/v2/learning_module'),
 ];
 
 function preloadModulesOnIdle() {

@@ -3,6 +3,7 @@ import React, { useState, useCallback, memo } from 'react';
 import {
     Banknote,
     Bird,
+    BookOpen,
     ChartNoAxesColumn,
     ClipboardCheck,
     DatabaseBackup,
@@ -44,6 +45,7 @@ const navItems: NavItem[] = [
     { id: 'Loan', label: 'Loan', icon: Banknote },
     { id: 'OtherExpenses', label: 'Other Expenses', icon: Receipt },
     { id: 'Backups', label: 'Backups', icon: DatabaseBackup },
+    { id: 'Learning', label: 'Learning', icon: BookOpen },
 ];
 
 const Sidebar: React.FC<SidebarProps> = memo(({ activeSection, onNavigate }) => {
